@@ -1,0 +1,14 @@
+# Windows x64 构建和运行的直接依赖。发行构建使用 requirements-windows.lock。
+PyQt6==6.11.0
+PyQt6-Qt6==6.11.2
+PyQt6-sip==13.12.0
+PyOpenGL==3.1.10
+mss==10.2.0
+numpy>=2.3.5,<3
+Pillow==13.0.0
+httpx==0.28.1
+msgspec==0.20.0
+windows-capture==2.0.1
+comtypes==1.4.17
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10

@@ -1,0 +1,41 @@
+name: Build Windows release
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '!v*-source'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.14.11'
+          architecture: x64
+      - name: Build and verify package
+        shell: pwsh
+        run: |
+          $expectedTag = 'v' + (Get-Content -Raw -LiteralPath VERSION).Trim()
+          if ($env:GITHUB_REF_TYPE -ne 'tag' -or $env:GITHUB_REF_NAME -cne $expectedTag) {
+            throw "Release tag must equal $expectedTag"
+          }
+          python tools/build_windows.py --release --output apps/sample/out/github-release
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: zhilu-windows-x64
+          path: |
+            apps/sample/out/github-release/Zhilu-Windows-x64.zip
+            apps/sample/out/github-release/Zhilu-Windows-x64-source.zip
+            apps/sample/out/github-release/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
