@@ -1,57 +1,75 @@
-# 指路 · Zhilu
+# Zhilu
 
-**找不到软件里的按钮？知道想做什么，却不知道下一步？**
+**Can't find a button or figure out where to start?**
 
-指路是 Windows 桌面上的软件操作助手。你可以直接问「我想做到这件事，该怎么操作？」指路会结合当前画面解释下一步，找到控件时就在画面上指出位置。
+Zhilu is an on-screen guide for Windows apps. Tell it what you're trying to do. It uses the window or screen area you choose to explain the next step and can point to a button right where it appears.
 
-**[了解功能 ↓](#了解功能)** · [查看发布版本](https://github.com/xzy1314666666-hue/Zhilu-Desktop/releases) · [反馈问题](https://github.com/xzy1314666666-hue/Zhilu-Desktop/issues)
+**[See it in action ↓](#see-it-in-action)** · [Source preview](#try-the-source-preview) · [Share feedback](https://github.com/xzy1314666666-hue/Zhilu-Desktop/issues/new)
 
-## 了解功能
+![In a video editor, Zhilu's guidance card points to the Mask section in the right-hand panel. The available mask shapes are visible below it.](docs/media/video-editor-mask-location.png)
 
-![演示：用户问怎样把图片缩小，指路框出工具栏的「调整大小」，用户点开后看到宽度和高度设置。](https://raw.githubusercontent.com/xzy1314666666-hue/Zhilu-Desktop/main/docs/media/quick-demo.gif)
+*In this video editor, Zhilu points to the Mask section. The arrow connects the instruction to the control you can use.*
 
-*上图用示例界面演示完整流程。*
+## See it in action
 
-「我想把这张图缩小，要点哪里？」→ 指路指出工具栏上的「调整大小」→ 你点开它，找到宽度和高度设置。
+### 1. Ask in your own words
 
-- **找一个按钮。** 比如「导出按钮在哪？」识别到目标后，指路会把它标在当前画面上。
-- **从目标开始。** 比如「我想把图片宽度改成 800 像素」。指路会给出操作步骤，你可以边做边点「下一步」，需要时再让它核对进度。
-- **选要看的范围。** 可以让指路看当前窗口、主屏，或只看你框出的区域。无需看画面的问题可以用「只问文字」。
+> How do I isolate the black hole in this clip and add a mask?
 
-指路目前处于预览阶段，定位效果随软件界面、缩放和所选模型而变化。
+![Zhilu's chat panel shows the user's question next to the video they're editing.](docs/media/video-editor-ask-about-mask.png)
 
-## 试用与反馈
+### 2. Find the control on screen
 
-**当前公开版本是 Windows 11 x64 源码预览，需要先从源码构建。** [查看 v0.1.0 发布说明](https://github.com/xzy1314666666-hue/Zhilu-Desktop/releases/tag/v0.1.0-source) · [下载源码 ZIP](https://github.com/xzy1314666666-hue/Zhilu-Desktop/releases/download/v0.1.0-source/Zhilu-v0.1.0-source.zip)
+The arrow in the first screenshot points to **Mask** in the editor's right-hand panel. The guide tells you where to look, and the row below shows the available mask shapes.
 
-试用时如果指路指错了位置，欢迎告诉我们你用的软件、问了什么、实际指到了哪里，以及正确入口在哪。带上软件版本和脱敏截图会更容易复现。 [提交试用反馈](https://github.com/xzy1314666666-hue/Zhilu-Desktop/issues/new)
+### 3. Open it and keep going
+
+Once you've found the Mask section, you can choose a shape and see it in the preview. The screenshot below shows a circular mask selected and Zhilu offering guidance for the next step.
+
+![A circular mask is selected in the video editor, with its shape visible in the preview and Zhilu's next-step card beside it.](docs/media/video-editor-mask-next-step.png)
+
+## What you can do
+
+- **Find a control.** Ask “Where's the export button?” When Zhilu identifies the button, it can highlight it on screen.
+- **Work through a task.** Describe what you want to achieve, then move through the steps at your own pace. Ask Zhilu to check your progress when you need it.
+- **Choose what Zhilu sees.** Share the current window, the primary screen, or a selected area. Use text-only mode for questions that don't need an image.
+
+Zhilu is in preview. On-screen guidance can vary with the app, display scaling, and the model you choose.
+
+## Try the source preview
+
+**The current public preview is available as source code for Windows 11 x64.** You'll need to build it and bring your own API key. [View the v0.1.0 release](https://github.com/xzy1314666666-hue/Zhilu-Desktop/releases/tag/v0.1.0-source) · [Download the source ZIP](https://github.com/xzy1314666666-hue/Zhilu-Desktop/releases/download/v0.1.0-source/Zhilu-v0.1.0-source.zip)
 
 <details>
-<summary>从源码构建并运行</summary>
+<summary>Build and run on Windows</summary>
 
-在 Windows x64 上安装常规版 Python 3.14。在源码根目录运行：
+Install standard Python 3.14 for Windows x64. In the source folder, run:
 
 ```powershell
 py -3.14 tools/build_windows.py
 ```
 
-候选 ZIP 位于 `apps/sample/out/releases/v0.1.0-candidate/`。完整解压后双击 `指路.exe`。
+Find the build ZIP in `apps/sample/out/releases/v0.1.0-candidate/`. Extract the entire ZIP, then double-click `指路.exe`.
 
-首次打开指路，点浮球面板的齿轮，进入「模型服务…」。选择方舟（豆包）、OpenAI 或阿里云百炼（北京地域），填自己的 API Key，再点「测试并启用」。图像定位和语音输入分别以对应的测试结果为准。测试与使用费用由所选平台按你的账号用量计费。
+In Zhilu, open the gear menu and select **Model Service** (模型服务). Choose Volcengine Ark (Doubao), OpenAI, or Alibaba Cloud Model Studio (Beijing region). Enter your own API key and select **Test and Enable** (测试并启用). The test results show whether your model supports screen guidance and voice input. Your provider may charge for tests and usage.
 
-发行构建固定使用 Python 3.14.11，需要干净工作区和对应的 Git 版本标签，再运行 `py -3.14 tools/build_windows.py --release`。GitHub Actions 按依赖锁构建发行产物。
+For a release build, use Python 3.14.11 and a clean checkout at the matching Git tag, then run `py -3.14 tools/build_windows.py --release`. GitHub Actions builds releases using the locked dependencies.
 
 </details>
 
 <details>
-<summary>指路会发送和保存哪些数据？</summary>
+<summary>What data does Zhilu send and save?</summary>
 
-- 待机时不截图、不录音、不调用模型。主动提交问题时，所选范围的画面、问题及相关近期对话会发给你配置的模型服务。开启任务跟进后，指路按需查看任务窗口，暂停或结束会停止后续采集。截图默认只在内存中处理。
-- 「只问文字」发送问题和近期文字对话。主动选择的资料按类型提取文字或转换为图片，再随问题发给模型。
-- 点击麦克风后才采集音频。录音默认只在内存中处理，转写结果先进入输入框供你检查。取消会丢弃结果，已发出的请求无法撤回。
-- API Key 保存在当前用户的 Windows 凭据管理器，可在「模型服务…」选择「移除本机密钥」。连接测试会向所选服务发送测试文字、合成图片和合成语音。
-- 提问和回答等文字记录保存在 `%LOCALAPPDATA%\Zhilu\records`。可以在齿轮菜单选择「清除本机对话记录…」。主动导出的学习笔记写入你选定的 Obsidian 库。模型服务对已收到的数据按其平台和账号条款处理。
+- While idle, Zhilu takes no screenshots, records no audio, and makes no model requests. When you submit a question using screen guidance, Zhilu sends the selected image, your question, and relevant recent conversation to your configured provider. Task follow-up can capture the task window as needed. Pausing or ending follow-up stops further capture. By default, screenshots are handled in memory.
+- In text-only mode, Zhilu sends your question and recent text conversation. If you attach a file, Zhilu can extract text or render it as an image to send with your question, depending on the file type.
+- Audio capture starts when you click the microphone. Recordings are handled in memory by default. The transcript appears in the input box for review. Canceling discards the result. Requests already sent to the provider cannot be recalled.
+- Your API key is stored in Windows Credential Manager for the current user. You can remove it in **Model Service** (模型服务). The connection test sends sample text, a synthetic image, and synthetic audio to your configured provider.
+- Text conversation records are saved under `%LOCALAPPDATA%\Zhilu\records`. You can clear them in the gear menu. Any learning notes you choose to export are written to the Obsidian vault you select. Your model provider handles received data under its own terms and account settings.
 
 </details>
 
-[GPL-3.0-only 许可证](LICENSE) · [第三方软件声明](THIRD_PARTY_NOTICES.md) · [安全问题报告](SECURITY.md)
+## Share feedback
+
+If Zhilu points to the wrong spot, tell us which app and version you used, what you asked, where Zhilu pointed, and where the correct control was. A screenshot with personal information removed helps us reproduce the issue. [Open an issue](https://github.com/xzy1314666666-hue/Zhilu-Desktop/issues/new)
+
+[GPL-3.0-only license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Security reporting](SECURITY.md)
